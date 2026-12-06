@@ -354,7 +354,7 @@ test("the three factual experience entries remain only in the résumé", () => {
   }
   assert.doesNotMatch(printedExperience, /Cypress Springs High School|Philosophy Club.*founder|awarded|won/i);
   assert.equal((printed.match(/Cypress Springs High School/g) || []).length, 0);
-  assert.deepEqual(Array.from(context.window.siteContent.changelog), ["v0.1 — file created", "v0.2 — opened it up", "v0.3 — moved more things around"]);
+  assert.deepEqual(Array.from(context.window.siteContent.changelog), ["v0.1 — file created", "v0.2 — opened it up", "v0.3 — moved more things around", "v0.4 — résumé caught up with everything else"]);
 });
 
 test("three active projects and one future slot render while the résumé keeps the detailed Landling record", () => {
@@ -483,8 +483,9 @@ test("music shuffle excludes the current track and slightly weights Artificial A
 });
 
 test("personal copy and tiny cleanup stay in place", () => {
-  assert.equal(context.window.siteContent.metadata.version, "0.3");
-  assert.deepEqual(Array.from(context.window.siteContent.changelog), ["v0.1 — file created", "v0.2 — opened it up", "v0.3 — moved more things around"]);
+  assert.equal(context.window.siteContent.metadata.version, "0.4");
+  assert.equal(context.window.siteContent.metadata.lastUpdated, "2026-12-06");
+  assert.deepEqual(Array.from(context.window.siteContent.changelog), ["v0.1 — file created", "v0.2 — opened it up", "v0.3 — moved more things around", "v0.4 — résumé caught up with everything else"]);
   assert.match(element("#currently-list").innerHTML, /scheming.*citation needed.*evidence withheld :3/);
   assert.match(element("#project-list").innerHTML, /<details class="project-ramble">/);
   assert.equal((element("#project-list").innerHTML.match(/\(personal notes \/ writing\)/g) || []).length, 3);

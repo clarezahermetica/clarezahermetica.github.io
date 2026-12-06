@@ -1,7 +1,7 @@
 window.siteContent = {
   metadata: {
-    version: "0.3",
-    lastUpdated: "2026-09-25",
+    version: "0.4",
+    lastUpdated: "2026-12-06",
     birth: { year: 2008, month: 8, day: 18, hour: 3, minute: 59, timeZone: "America/Chicago" }
   },
   profile: {
@@ -426,5 +426,5 @@ window.siteContent = {
     tooltips: { about: "[a little more than a short bio, if you keep clicking] 🪷", projects: "only the first little buds. more things are growing. ♡" },
     hiddenStar: "[nothing important. i just wanted you to find something.] 🪷"
   },
-  changelog: ["v0.1 — file created", "v0.2 — opened it up", "v0.3 — moved more things around"]
+  changelog: ["v0.1 — file created", "v0.2 — opened it up", "v0.3 — moved more things around", "v0.4 — résumé caught up with everything else"]
 };
