@@ -132,7 +132,8 @@ test("real contact links and printable content are rendered from one data source
   assert.equal(element("#email-link").href, "mailto:asemotadana@gmail.com");
   assert.equal(element("#github-link").href, "https://github.com/clarezahermetica");
   assert.match(element("#resume-contact").innerHTML, /clarezahermetica/);
-  assert.match(element("#resume-content").innerHTML, /Cypress Springs High School/);
+  assert.match(element("#resume-content").innerHTML, /High school diploma.*Class of 2026/);
+  assert.doesNotMatch(element("#resume-content").innerHTML, /Cypress Springs High School/);
   assert.match(element("#instagram-slot").innerHTML, /https:\/\/www\.instagram\.com\/08clareza/);
   assert.match(element("#substack-slot").innerHTML, /https:\/\/243165\.substack\.com\//);
   assert.match(element("#tumblr-slot").innerHTML, /href="https:\/\/243165\.tumblr\.com\/"[^>]*>tumblr ↗<\/a>/);
@@ -246,12 +247,13 @@ test("Dana's slot flickers briefly, pauses, and stays static with reduced motion
 test("print résumé uses only the professional summary and retains plain text sections", () => {
   const printed = element("#resume-content").innerHTML;
   assert.match(printed, /<h2>professional summary<\/h2>/);
-  assert.match(printed, /Independent researcher and aspiring founder working on language-model development and evaluation/);
-  assert.match(printed, /longstanding interest in astrophysics and philosophy/);
+  assert.match(printed, /Independent researcher and aspiring founder building tools and experiments for language-model training and evaluation/);
+  assert.match(printed, /local framework for studying how agents respond to evidence and criticism/);
   assert.doesNotMatch(printed, /i&#39;m dana|large ideas|computing power and optimism|why\?|bio-secret|<button/);
   for (const heading of ["Education", "Experience", "Projects", "Skills", "Programs / events", "Volunteer / community"]) assert.match(printed, new RegExp(`<h2>${heading.replaceAll("/", "\\/")}</h2>`));
   assert.doesNotMatch(printed, /Writing \/ research|\[essay \/ note \/ paper title\]/);
-  assert.match(printed, /Cypress Springs High School.*2022–2026 · Class of 2026.*High school diploma/);
+  assert.match(printed, /High school diploma.*Class of 2026/);
+  assert.doesNotMatch(printed, /Cypress Springs High School/);
   assert.doesNotMatch(printed, /ditched a full-ride scholarship|need teammates|i don&#39;t bite|\[email me/);
   assert.match(printed, /Cal Hacks 13\.0.*October 23–25, 2026.*attended.*San Francisco, California/);
   assert.match(printed, /Python · JavaScript · TypeScript · C\+\+ · HTML · CSS/);
@@ -320,7 +322,8 @@ test("résumé receives academics and real volunteering without homepage-only in
   assert.doesNotMatch(education, /AP Physics C/);
   for (const award of context.window.siteContent.academics.distinctions) assert.ok(education.includes(award.replaceAll("&", "&amp;")), `Missing ${award}`);
   assert.match(education, /Three-time UIL qualifier\./);
-  assert.match(education, /Cypress Springs High School.*2022–2026 · Class of 2026.*High school diploma/);
+  assert.match(education, /High school diploma.*Class of 2026/);
+  assert.doesNotMatch(education, /Cypress Springs High School|2022–2026/);
   assert.match(volunteer, /Turtle Island Restoration Network.*2022–2024.*Volunteer · Galveston, Texas/);
   assert.match(volunteer, /Houston Public Library.*2022.*Volunteer · Houston, Texas/);
   assert.doesNotMatch(printed, /VERY rusty|PCB design|weather balloon|scenic route|more time for work that matters|RLHF|POMDPs/);
@@ -350,7 +353,7 @@ test("the three factual experience entries remain only in the résumé", () => {
     }
   }
   assert.doesNotMatch(printedExperience, /Cypress Springs High School|Philosophy Club.*founder|awarded|won/i);
-  assert.equal((printed.match(/Cypress Springs High School/g) || []).length, 1);
+  assert.equal((printed.match(/Cypress Springs High School/g) || []).length, 0);
   assert.deepEqual(Array.from(context.window.siteContent.changelog), ["v0.1 — file created", "v0.2 — opened it up", "v0.3 — moved more things around"]);
 });
 
@@ -400,7 +403,11 @@ test("three active projects and one future slot render while the résumé keeps 
   assert.match(printedProjects, /Language-model persona development.*Qwen2\.5-7B-Instruct QLoRA adapter.*1,018 conversational training examples.*model evaluation/s);
   assert.match(printedProjects, /href="https:\/\/github\.com\/clarezahermetica\/landling"/);
   assert.match(printedProjects, /href="https:\/\/huggingface\.co\/clarezahermetica\/landling-3\.0-cp2"/);
-  assert.doesNotMatch(printedProjects, /doxa|future project/);
+  assert.match(printedProjects, /<strong>doxa<\/strong>.*Local-first agent research framework · early prototype.*public proof of concept remains in active development/s);
+  assert.match(printedProjects, /href="https:\/\/github\.com\/clarezahermetica\/doxa"/);
+  assert.match(printedProjects, /<strong>Dataset Tweet Collector<\/strong>.*visible posts, replies, and threads/s);
+  assert.match(printedProjects, /href="https:\/\/github\.com\/clarezahermetica\/dataset-tweet-collector"/);
+  assert.doesNotMatch(printedProjects, /future project/);
   assert.doesNotMatch(printedProjects, /3\.0-cp3|v1|v2|mindless rambles|rather lengthy account|only the first little buds/);
 });
 

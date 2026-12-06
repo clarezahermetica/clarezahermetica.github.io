@@ -31,9 +31,9 @@ window.siteContent = {
   "we'll see how far that gets me. : )"
 ]
     },
-    professionalSummary: "Independent researcher and aspiring founder working on language-model development and evaluation. My projects include experimenting with fine-tuning, building training datasets, and investigating questions about machine belief and identity. I approach research through hands-on experimentation, combining technical development with a longstanding interest in astrophysics and philosophy.",
+    professionalSummary: "Independent researcher and aspiring founder building tools and experiments for language-model training and evaluation. Work includes conversational dataset construction, fine-tuning, comparative model evaluation, and a local framework for studying how agents respond to evidence and criticism.",
     education: { class: "class of 2026", credential: "high school diploma" },
-    resumeEducation: { school: "Cypress Springs High School", credential: "High school diploma", dates: "2022–2026 · Class of 2026" }
+    resumeEducation: { school: "High school diploma", credential: "Class of 2026", dates: "" }
   },
   academics: {
     coursework: [
@@ -232,7 +232,12 @@ window.siteContent = {
       linkLabels: { github: "[source / github ↗]" },
       history: [],
       ramble: "",
-      image: ""
+      image: "",
+      resume: {
+        dates: "2026–present",
+        focus: "Local-first agent research framework · early prototype",
+        details: "Developing structured experiments to inspect agents' claims, supporting evidence, criticism, and revisions. Started at Cal Hacks 13.0; the public proof of concept remains in active development."
+      }
     },
     {
       name: "[future project]",
@@ -292,6 +297,15 @@ window.siteContent = {
     ]
   },
   resume: {
+    additionalProjects: [
+      {
+        name: "Dataset Tweet Collector",
+        dates: "2026",
+        focus: "Local Chrome extension for dataset collection",
+        details: "Built capture and classification for visible posts, replies, and threads, with separated CSV exports and raw JSON checkpoints. Collection runs locally in the browser.",
+        url: "https://github.com/clarezahermetica/dataset-tweet-collector"
+      }
+    ],
     skills: [
       { label: "Languages & web", items: ["Python", "JavaScript", "TypeScript", "C++", "HTML", "CSS"] },
       { label: "Machine learning", items: ["PyTorch", "Transformers", "PEFT", "TRL", "LoRA", "SFT", "model fine-tuning"] },
